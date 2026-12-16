@@ -28,12 +28,13 @@ const analyzeProjectRisk = (project) => {
   let daysRemaining = null;
 
   if (project.deadline) {
-    const currentDate = new Date();
+    // Use Indian Standard Time for the current calendar date
+    const IST_OFFSET = 330 * 60 * 1000;
+    const currentDate = new Date(Date.now() + IST_OFFSET);
     const deadline = new Date(project.deadline);
 
-    currentDate.setUTCHours(0, 0, 0, 0);
-    deadline.setUTCHours(0, 0, 0, 0);
-
+currentDate.setUTCHours(0, 0, 0, 0);
+deadline.setUTCHours(0, 0, 0, 0);
     daysRemaining = Math.ceil(
       (deadline - currentDate) /
       (1000 * 60 * 60 * 24)
