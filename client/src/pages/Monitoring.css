@@ -1,0 +1,262 @@
+.monitoring-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #1e293b;
+}
+
+.monitoring-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.monitoring-header h2 {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.monitoring-header p,
+.monitoring-muted {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.monitoring-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #059669;
+  color: white;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.monitoring-button:hover {
+  background: #047857;
+}
+
+.simulation-banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  color: #1d4ed8;
+}
+
+.simulation-banner p {
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.refresh-toggle {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.monitoring-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.monitoring-stat,
+.monitoring-panel {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.monitoring-stat p {
+  margin-top: 16px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.monitoring-stat h2 {
+  font-size: 28px;
+  margin: 8px 0;
+}
+
+.monitoring-stat small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.monitoring-icon {
+  display: inline-flex;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.monitoring-icon.green {
+  color: #059669;
+  background: #d1fae5;
+}
+
+.monitoring-icon.orange {
+  color: #d97706;
+  background: #fef3c7;
+}
+
+.monitoring-icon.blue {
+  color: #2563eb;
+  background: #dbeafe;
+}
+
+.monitoring-icon.purple {
+  color: #7c3aed;
+  background: #ede9fe;
+}
+
+.monitoring-panel h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.monitoring-chart {
+  width: 100%;
+  height: 320px;
+  margin-top: 24px;
+}
+
+.monitoring-table-wrapper {
+  overflow-x: auto;
+}
+
+.monitoring-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-top: 16px;
+}
+
+.monitoring-table th {
+  background: #f8fafc;
+  color: #64748b;
+  text-align: left;
+  font-weight: 600;
+}
+
+.monitoring-table th,
+.monitoring-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+.asset-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.asset-status.operational {
+  color: #047857;
+  background: #d1fae5;
+}
+
+.asset-status.maintenance {
+  color: #b45309;
+  background: #fef3c7;
+}
+
+.asset-status.fault,
+.asset-status.offline {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.monitoring-alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  margin-top: 12px;
+  border-radius: 8px;
+}
+
+.monitoring-alert.high {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.monitoring-alert.critical {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.monitoring-alert.medium {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.monitoring-alert p {
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.monitoring-alert span {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.monitoring-no-alerts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #059669;
+  padding: 16px 0;
+}
+
+.monitoring-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  padding: 14px;
+  border-radius: 8px;
+}
+
+@media (max-width: 1200px) {
+  .monitoring-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .monitoring-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .refresh-toggle {
+    margin-left: 0;
+  }
+
+  .monitoring-panel {
+    padding: 15px;
+  }
+}

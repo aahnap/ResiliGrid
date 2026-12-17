@@ -63,3 +63,13 @@ export function deleteProject(id) {
         method: 'DELETE',
     });
 }
+
+export function getMonitoring() {
+    return request('/monitoring');
+}
+
+export function refreshTelemetry() {
+    return request('/monitoring/refresh', {
+        method: 'POST',
+    });
+}

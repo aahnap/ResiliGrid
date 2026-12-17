@@ -8,6 +8,7 @@ import Projects from './pages/Projects';
 import Budget from './pages/Budget';
 import Materials from './pages/Materials';
 import RiskAlerts from './pages/RiskAlerts';
+import Monitoring from './pages/Monitoring';
 
 import { getDashboard } from './services/api';
 
@@ -21,6 +22,10 @@ const pageDetails = {
     projects: {
         title: 'Project Management',
         description: 'Create, manage and track infrastructure projects.',
+    },
+    monitoring: {
+        title: 'Infrastructure Monitoring',
+        description: 'Monitor simulated energy readings and equipment availability.',
     },
     budget: {
         title: 'Budget Tracking',
@@ -72,6 +77,10 @@ function App() {
     function renderPage() {
         if (activePage === 'projects') {
             return <Projects onDataChange={loadDashboard} />;
+        }
+
+        if (activePage === 'monitoring') {
+            return <Monitoring />;
         }
 
         if (!data && loading) {
@@ -132,29 +141,31 @@ function App() {
                         <p>{pageDetails[activePage].description}</p>
                     </div>
 
-                    <div className="header-actions">
-                        {lastUpdated && (
-                            <span className="last-updated">
-                                Updated at{' '}
-                                {lastUpdated.toLocaleTimeString('en-IN')}
-                            </span>
-                        )}
+                    {activePage !== 'monitoring' && (
+                        <div className="header-actions">
+                            {lastUpdated && (
+                                <span className="last-updated">
+                                    Updated at{' '}
+                                    {lastUpdated.toLocaleTimeString('en-IN')}
+                                </span>
+                            )}
 
-                        <button
-                            className="secondary-button"
-                            onClick={loadDashboard}
-                            disabled={loading}
-                        >
-                            <RefreshCw
-                                size={17}
-                                className={loading ? 'rotating' : ''}
-                            />
-                            Refresh
-                        </button>
-                    </div>
+                            <button
+                                className="secondary-button"
+                                onClick={loadDashboard}
+                                disabled={loading}
+                            >
+                                <RefreshCw
+                                    size={17}
+                                    className={loading ? 'rotating' : ''}
+                                />
+                                Refresh
+                            </button>
+                        </div>
+                    )}
                 </header>
 
-                {error && (
+                {error && activePage !== 'monitoring' && (
                     <div className="error-message connection-error">
                         <AlertCircle size={20} />
 
@@ -175,7 +186,7 @@ function App() {
                 {renderPage()}
 
                 <footer className="main-footer">
-                    ResiliGrid · Power Grid Infrastructure Management System
+                    ResiliGrid &middot; Power Grid Infrastructure Management System
                 </footer>
             </main>
         </div>

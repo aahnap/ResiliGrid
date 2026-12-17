@@ -5,6 +5,7 @@ import {
     Wallet,
     Package,
     ShieldAlert,
+    Activity,
 } from 'lucide-react';
 
 const navigation = [
@@ -17,6 +18,11 @@ const navigation = [
         id: 'projects',
         label: 'Projects',
         icon: FolderKanban,
+    },
+    {
+        id: 'monitoring',
+        label: 'Infrastructure Monitoring',
+        icon: Activity,
     },
     {
         id: 'budget',
@@ -86,7 +92,7 @@ function Sidebar({ activePage, setActivePage, connected }) {
 
                 <span>
                     {connected
-                        ? 'System operational'
+                        ? 'System connected'
                         : 'System disconnected'}
                 </span>
             </div>
